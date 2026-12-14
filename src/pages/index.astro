@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Channels from "../components/Channels.astro";
+import Hero from "../components/sections/Hero.astro";
+import Programmes from "../components/sections/Programmes.astro";
+import Method from "../components/sections/Method.astro";
+import Nmt from "../components/sections/Nmt.astro";
+import Start from "../components/sections/Start.astro";
+import Schools from "../components/sections/Schools.astro";
+import Platform from "../components/sections/Platform.astro";
+import Faq from "../components/sections/Faq.astro";
+import Contacts from "../components/sections/Contacts.astro";
+import { cities, socials, faq } from "../data/site";
+
+const title = "Курси англійської для дітей 6–18 — Київ, Львів, Харків, онлайн | Green Country";
+const description = "Групи англійської для дітей 6–18: 100% уроку англійською, 70% — розмова. 6 шкіл у Києві, Львові, Харкові та онлайн. Пробний урок — 0 800 758 978";
+
+const org = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Green Country",
+  legalName: "ТОВ «Мережа шкіл Грін Кантрі»",
+  telephone: "+380800758978",
+  email: "school@greencountry.com.ua",
+  sameAs: socials.map((s) => s.href),
+  location: cities.flatMap((c) => c.schools.map((s) => ({
+    "@type": "Place",
+    address: { "@type": "PostalAddress", addressLocality: c.name, streetAddress: s.address, addressCountry: "UA" },
+    telephone: s.phone.label,
+  }))),
+};
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.join(" ") } })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Programmes />
+  <Method />
+  <Nmt />
+  <Start />
+  <Schools />
+  <Platform />
+  <Faq />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <Channels />
+  </Fragment>
+</Base>
+<script src="../scripts/ui.ts"></script>

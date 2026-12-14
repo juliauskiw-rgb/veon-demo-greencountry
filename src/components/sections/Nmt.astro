@@ -1,0 +1,33 @@
+---
+import Section from "../Section.astro";
+import Plate from "../Plate.astro";
+import { nmtFormats, nmtScores } from "../../data/site";
+---
+<Section id="nmt" class="band band--ink nmt">
+  <div class="container grid split">
+    <div class="split__quiet">
+      <h2 class="h2">Підготовка до НМТ з англійської</h2>
+      <ul class="nmt__formats">
+        {nmtFormats.map((f) => (
+          <li>
+            <h3 class="nmt__name">{f.name}</h3>
+            <p class="nmt__detail">{f.detail}</p>
+            <p class="nmt__price">{f.price}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="nmt__note">Матеріали Get 200! — окремо. Коли стартує найближча група — уточнюйте за телефоном.</p>
+      <a class="btn btn--field" href="#contacts" data-channels>Запитати про найближчу групу</a>
+    </div>
+    <div class="split__loud nmt__proof">
+      <p class="nmt__headline"><Plate class="plate--nmt">180+</Plate> <span class="nmt__of">середній результат наших учнів з 200 можливих</span></p>
+      <div class="nmt__sheet">
+        <p class="nmt__sheet-title">Бали учнів на НМТ</p>
+        <ol class="scores" data-reveal>
+          {nmtScores.map((s) => <li><span class="scores__val">{s}</span><span class="scores__bar" style={`--v:${(s - 100) / 100}`}></span></li>)}
+        </ol>
+        <p class="nmt__share"><strong>80%</strong> студентів після курсу складають НМТ на 180+.</p>
+      </div>
+    </div>
+  </div>
+</Section>

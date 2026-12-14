@@ -1,0 +1,34 @@
+---
+import Section from "../Section.astro";
+import Tabs from "../Tabs.astro";
+import PackageRow from "../PackageRow.astro";
+import { offline, online, nmtFormats } from "../../data/site";
+const tabs = [ { id: "offline", name: "Офлайн" }, { id: "online", name: "Онлайн" }, { id: "nmt", name: "НМТ" } ];
+---
+<Section id="programmes" class="band band--white programmes" rec="R-004">
+  <div class="container grid split" data-tabs>
+    <div class="split__quiet">
+      <h2 class="h2">Програми і ціни</h2>
+      <p class="lead-sm">Семестр — 4 місяці. Групи за віком і рівнем.</p>
+      <Tabs label="Формат навчання" group="prog" tabs={tabs} class="tabs__list--stack" />
+      <p class="programmes__note" data-rec="R-004">Ціна офлайн залежить від міста. Навчальні матеріали — окремо.</p>
+    </div>
+
+    <div class="split__loud">
+      <div class="tabs__panel" role="tabpanel" id="panel-prog-offline" aria-labelledby="tab-prog-offline" tabindex="0">
+        <p class="tabs__heading">Офлайн у школах Києва, Львова і Харкова</p>
+        <ul class="pkg-list">{offline.map((p) => <PackageRow pkg={p} />)}</ul>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="panel-prog-online" aria-labelledby="tab-prog-online" tabindex="0">
+        <p class="tabs__heading">Онлайн</p>
+        <ul class="pkg-list">{online.map((p) => <PackageRow pkg={p} />)}</ul>
+        <p class="pkg-extra">Групи по 3–6 або 7–12 учнів. Матеріали окремо: 450–1 080 ₴.</p>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="panel-prog-nmt" aria-labelledby="tab-prog-nmt" tabindex="0">
+        <p class="tabs__heading">Підготовка до НМТ</p>
+        <p class="pkg-lead">Три формати для старшокласників: {nmtFormats.map((f) => f.name.toLowerCase()).join(", ")}. Ціни, тривалість і бали наших учнів — у розділі про НМТ.</p>
+        <a class="link link--arrow" href="#nmt">До підготовки до НМТ</a>
+      </div>
+    </div>
+  </div>
+</Section>

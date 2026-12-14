@@ -1,0 +1,62 @@
+---
+import { Picture } from "astro:assets";
+import Section from "../Section.astro";
+import Tabs from "../Tabs.astro";
+import Icon from "../Icon.astro";
+import { cities, channels } from "../../data/site";
+import hall from "../../assets/hall-yellow.jpg";
+import classroom from "../../assets/classroom.jpg";
+import shop from "../../assets/yellow-shop.jpg";
+import stairs from "../../assets/hall-stairs.jpg";
+const tabs = [...cities.map((c) => ({ id: c.id, name: c.name })), { id: "online", name: "Онлайн" }];
+const photos = [
+  { src: hall, alt: "Хол школи Green Country з жовтою стіною і логотипом" },
+  { src: classroom, alt: "Клас школи Green Country з жовтим вікном" },
+  { src: shop, alt: "Рецепція і полиця Yellow Shop у школі Green Country" },
+  { src: stairs, alt: "Хол школи Green Country зі сходами" },
+];
+---
+<Section id="schools" class="band band--white schools" rec="R-008">
+  <div class="container">
+    <h2 class="h2 schools__title">Наші школи в Києві, Львові, Харкові й онлайн</h2>
+  </div>
+  <div class="container grid split" data-tabs>
+    <div class="split__quiet">
+      <Tabs label="Місто" group="city" tabs={tabs} class="tabs__list--row" />
+      {cities.map((c) => (
+        <div class="tabs__panel" role="tabpanel" id={`panel-city-${c.id}`} aria-labelledby={`tab-city-${c.id}`} tabindex="0">
+          <h3 class="tabs__heading tabs__heading--h">{c.name}</h3>
+          <ul class="addr-list">
+            {c.schools.map((s) => (
+              <li class="addr">
+                <p class="addr__street">{s.address}</p>
+                {s.note && <p class="addr__note">{s.note}</p>}
+                <p class="addr__links">
+                  <a class="link addr__tel" href={s.phone.href}><Icon name="phone" size={18} /> {s.phone.label}</a>
+                  <a class="link" href={s.map} target="_blank" rel="noopener"><Icon name="map" size={18} /> Маршрут</a>
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p class="addr-hours">Графік роботи школи уточнюйте за телефоном.</p>
+        </div>
+      ))}
+      <div class="tabs__panel" role="tabpanel" id="panel-city-online" aria-labelledby="tab-city-online" tabindex="0">
+        <h3 class="tabs__heading tabs__heading--h">Онлайн</h3>
+        <p class="online__big"><span class="online__num">45</span> країн</p>
+        <p>З Green Country онлайн навчаються учні з 45 країн. Групи по 3–6 або 7–12 учнів.</p>
+        <a class="btn btn--line" href={channels.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" /> Написати у WhatsApp</a>
+      </div>
+    </div>
+    <div class="split__loud">
+      <ul class="photos" aria-label="Інтер'єри шкіл Green Country">
+        {photos.map((p, i) => (
+          <li class:list={["photos__item", i === 0 && "photos__item--lead"]}>
+            <Picture src={p.src} formats={["avif", "webp"]} widths={i === 0 ? [640, 1280, 1920] : [480, 960]} sizes={i === 0 ? "(min-width: 1024px) 62vw, 100vw" : "(min-width: 1024px) 20vw, 33vw"} alt={p.alt} loading="lazy" />
+          </li>
+        ))}
+      </ul>
+      <p class="photos__caption">Інтер'єри шкіл Green Country.</p>
+    </div>
+  </div>
+</Section>

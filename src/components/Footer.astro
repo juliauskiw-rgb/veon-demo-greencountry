@@ -1,0 +1,34 @@
+---
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/green_country_logo.svg";
+import { phones, channels, socials, legal, NOTE_FUTURE } from "../data/site";
+const cols = [
+  { title: "Курси", items: ["Офлайн-курси", "Онлайн-курси", "IELTS", "Розмовні клуби", "Індивідуальні заняття", "Платформа самонавчання", "Канікули"] },
+  { title: "Школа", items: ["Журнал", "Оплата", "Кар'єра", "Франшиза", "Компаніям"] },
+  { title: "Документи", items: ["Договір оферти", "Політика конфіденційності"] },
+];
+---
+<footer class="site-footer" data-rec="R-016">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="#top" aria-label="Green Country — на початок сторінки"><img src={logo.src} width="108" height="62" alt="Green Country" /></a>
+      <ul class="site-footer__contacts">
+        <li><a href={phones.main.href}>{phones.main.label}</a> <span>безкоштовно</span></li>
+        <li><a href={channels.whatsapp} target="_blank" rel="noopener">WhatsApp</a> · <a href={channels.telegram} target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href={`mailto:${channels.email}`}>{channels.email}</a></li>
+      </ul>
+    </div>
+    {cols.map((c) => (
+      <nav class="site-footer__col" aria-label={c.title}>
+        <p class="site-footer__title">{c.title}</p>
+        <ul>{c.items.map((i) => <li><FutureLink note={NOTE_FUTURE}>{i}</FutureLink></li>)}</ul>
+      </nav>
+    ))}
+  </div>
+  <div class="container site-footer__bottom">
+    <ul class="site-footer__socials" aria-label="Соцмережі">
+      {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+    </ul>
+    <p class="site-footer__legal">© {new Date().getFullYear()} Green Country · {legal}</p>
+  </div>
+</footer>

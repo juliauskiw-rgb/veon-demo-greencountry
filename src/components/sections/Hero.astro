@@ -1,0 +1,25 @@
+---
+import { Picture } from "astro:assets";
+import Section from "../Section.astro";
+import Plate from "../Plate.astro";
+import lesson from "../../assets/lesson.jpg";
+---
+<Section id="hero" class="hero" rec="R-001,R-010,R-015">
+  <div class="container grid hero__grid">
+    <h1 class="hero__title" data-rec="R-015">
+      <span class="hero__quiet">Курси англійської мови,</span>
+      <Plate class="plate--hero">де говорять діти</Plate>
+    </h1>
+    <div class="hero__aside">
+      <p class="hero__lede"><span class="hero__who" data-rec="R-001,R-014">Діти 6–18 · Київ, Львів, Харків і онлайн</span> <span class="hero__method">100% заняття — англійською. Теорія — вдома, на уроці — розмова.</span></p>
+      <div class="hero__actions">
+        <a class="btn btn--ink btn--lg" href="#contacts" data-channels data-rec="R-005">Записатися на пробний урок</a>
+        <a class="link" href="#programmes">Обрати програму</a>
+      </div>
+      <p class="hero__trust" data-rec="R-010">6 шкіл-хабів, 140 учителів, 21 000 учнів, які дійшли до B2.</p>
+    </div>
+  </div>
+</Section>
+<figure class="hero-photo">
+  <Picture src={lesson} formats={["avif", "webp"]} widths={[640, 1280, 1920]} sizes="100vw" alt="Урок у школі Green Country: діти за столом з учителькою" loading="eager" fetchpriority="high" />
+</figure>

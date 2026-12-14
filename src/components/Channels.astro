@@ -1,0 +1,23 @@
+---
+// Channel picker for «Записатися на пробний урок». Without JS every trigger is a plain anchor to #contacts.
+import Icon from "./Icon.astro";
+import { phones, channels } from "../data/site";
+---
+<dialog class="channels-dialog" id="channels" aria-labelledby="channels-title" data-channels-dialog>
+  <div class="channels-dialog__body">
+    <button type="button" class="channels-dialog__close" data-close aria-label="Закрити"><Icon name="close" size={22} /></button>
+    <h2 class="channels-dialog__title" id="channels-title">Записатися на пробний урок</h2>
+    <p class="channels-dialog__text">Оберіть зручний спосіб зв'язку.</p>
+    <ul class="channels-dialog__list">
+      <li><a class="btn btn--ink btn--block" href={phones.main.href}><Icon name="phone" /><span class="btn__stack"><span>Подзвонити: <span class="nowrap">{phones.main.label}</span></span><span class="btn__note">безкоштовно</span></span></a></li>
+      <li><a class="btn btn--line btn--block" href={channels.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" /> Написати у WhatsApp</a></li>
+      <li><a class="btn btn--line btn--block" href={channels.telegram} target="_blank" rel="noopener"><Icon name="telegram" /> Telegram</a></li>
+    </ul>
+    <p class="channels-dialog__hint">Телефон конкретної школи: <a class="link" href="#schools" data-close>адреси шкіл</a>.</p>
+  </div>
+</dialog>
+
+<div class="callbar" data-callbar data-rec="R-002,R-007">
+  <a class="callbar__btn callbar__btn--ink" href={phones.main.href}><Icon name="phone" /> Подзвонити</a>
+  <a class="callbar__btn" href={channels.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+</div>

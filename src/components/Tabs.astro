@@ -1,0 +1,11 @@
+---
+// Tab list for a [data-tabs] group. Without JS the list is hidden and every panel is shown in turn.
+interface Props { label: string; tabs: { id: string; name: string }[]; group: string; class?: string; }
+const { label, tabs, group, class: cls } = Astro.props;
+---
+<div class:list={["tabs__list", cls]} role="tablist" aria-label={label}>
+  <span class="tabs__ind" aria-hidden="true"></span>
+  {tabs.map((t, i) => (
+    <button type="button" class="tabs__tab" role="tab" id={`tab-${group}-${t.id}`} aria-controls={`panel-${group}-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{t.name}</button>
+  ))}
+</div>

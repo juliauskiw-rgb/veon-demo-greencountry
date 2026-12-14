@@ -1,0 +1,6 @@
+---
+// Signature: tilted graphite plate from the logo with light-green text. Used three times on the page only.
+interface Props { class?: string; as?: "span" | "strong" | "a"; href?: string; }
+const { class: cls, as: Tag = "span", href } = Astro.props;
+---
+<Tag class:list={["plate", cls]} href={href}><span class="plate__text"><slot /></span></Tag>

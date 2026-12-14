@@ -1,0 +1,31 @@
+---
+import Section from "../Section.astro";
+import Plate from "../Plate.astro";
+import Icon from "../Icon.astro";
+import { phones, channels, socials } from "../../data/site";
+---
+<Section id="contacts" class="hero-rhyme contacts" rec="R-016">
+  <div class="container grid split">
+    <div class="split__quiet">
+      <h2 class="h2">Записатися на пробний урок</h2>
+      <p>Дзвоніть або пишіть — підберемо формат, школу чи онлайн-групу.</p>
+    </div>
+    <div class="split__loud">
+      <p class="contacts__phone">
+        <Plate as="a" href={phones.main.href} class="plate--phone">{phones.main.label}</Plate>
+        <span class="contacts__free">безкоштовно, для всіх програм</span>
+      </p>
+      <ul class="channels" data-rec="R-016">
+        <li><a class="btn btn--ink" href={channels.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" /> Написати у WhatsApp</a></li>
+        <li><a class="btn btn--line-ink" href={channels.telegram} target="_blank" rel="noopener"><Icon name="telegram" /> Telegram</a></li>
+        <li><a class="btn btn--line-ink" href={`mailto:${channels.email}`}><Icon name="mail" /> {channels.email}</a></li>
+      </ul>
+      <div class="socials">
+        <p class="socials__title">Ми в соцмережах</p>
+        <ul class="socials__list">
+          {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>

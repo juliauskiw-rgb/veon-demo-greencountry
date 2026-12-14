@@ -1,0 +1,44 @@
+---
+import { Picture, Image } from "astro:assets";
+import Section from "../Section.astro";
+import screen from "../../assets/self-study-screen.png";
+import lesson from "../../assets/lesson-cards.jpg";
+import { levels } from "../../data/site";
+---
+<Section id="method" class="band method" rec="R-009">
+  <div class="container">
+    <h2 class="h2 method__title">Як ми навчаємо: <span class="method__title-loud">перевернутий клас</span></h2>
+  </div>
+  <div class="method__split">
+    <div class="method__home">
+      <div class="method__home-inner">
+        <h3 class="method__label">Удома — теорія</h3>
+        <p>Нову тему дитина проходить сама: у тренажерах Self Study на платформі — лексика, граматика, завдання.</p>
+        <div class="phone">
+          <Image src={screen} width={240} height={560} alt="Екран платформи Self Study: тема уроку, лексика і завдання" loading="lazy" class="phone__screen" />
+        </div>
+      </div>
+    </div>
+    <div class="method__class">
+      <div class="method__class-inner">
+        <h3 class="method__label">На уроці — практика</h3>
+        <p class="method__big">~70% уроку — практика.<br />100% заняття — англійською.</p>
+        <p class="method__text">Теорію дитина вже пройшла вдома, тому живий урок віддано розмові.</p>
+        <figure class="method__photo">
+          <Picture src={lesson} formats={["avif", "webp"]} widths={[640, 1280]} sizes="(min-width: 1024px) 60vw, 100vw" alt="Учні працюють з картками на уроці" loading="lazy" class="method__img" />
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div class="container grid split method__levels">
+    <div class="split__quiet">
+      <h3 class="h3">Age + Level</h3>
+      <p>Групи збирають за віком і рівнем. Рівні — за шкалою CEFR, від Pre-A1 до C1. Формати: Online, Offline, Mini groups.</p>
+    </div>
+    <div class="split__loud">
+      <ol class="levels" data-reveal aria-label="Рівні CEFR від Pre-A1 до C1">
+        {levels.map((l, i) => <li class="levels__item" style={`--i:${i}`}><span lang="en">{l}</span></li>)}
+      </ol>
+    </div>
+  </div>
+</Section>

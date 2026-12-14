@@ -1,0 +1,37 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { NOTE_FUTURE } from "../../data/site";
+---
+<Section id="start" class="band band--white start" rec="R-005">
+  <div class="container">
+    <div class="grid split start__head">
+      <h2 class="h2 split__quiet">Як почати</h2>
+      <p class="split__loud lead">Чотири кроки до місця в групі. Головний із них — пробний урок.</p>
+    </div>
+    <ol class="track">
+      <li class="track__stop">
+        <span class="track__num" aria-hidden="true">1</span>
+        <h3 class="track__title">Онлайн-тестування</h3>
+        <p>Щоб визначити рівень дитини.</p>
+        <FutureLink note={NOTE_FUTURE} class="track__future">Пройти тестування</FutureLink>
+      </li>
+      <li class="track__stop">
+        <span class="track__num" aria-hidden="true">2</span>
+        <h3 class="track__title">Підбір групи</h3>
+        <p>За принципом Age + Level: вік і рівень разом.</p>
+      </li>
+      <li class="track__stop track__stop--main">
+        <span class="track__num" aria-hidden="true">3</span>
+        <h3 class="track__title">Пробний урок</h3>
+        <p>Дитина пробує заняття — у школі або онлайн.</p>
+        <a class="btn btn--ink" href="#contacts" data-channels data-rec="R-005">Записатися на пробний урок</a>
+      </li>
+      <li class="track__stop">
+        <span class="track__num" aria-hidden="true">4</span>
+        <h3 class="track__title">Бронювання місця</h3>
+        <p>Завдаток 1 000 грн — після пробного уроку.</p>
+      </li>
+    </ol>
+  </div>
+</Section>

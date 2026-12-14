@@ -1,0 +1,14 @@
+---
+import type { Package } from "../data/site";
+interface Props { pkg: Package; }
+const { pkg } = Astro.props;
+---
+<li class="pkg">
+  <h3 class="pkg__name">{pkg.name}</h3>
+  <p class="pkg__facts">{[pkg.lessons, pkg.rhythm, pkg.teachers].filter(Boolean).join(" · ")}</p>
+  <div class="pkg__price">
+    <p class="pkg__sum">{pkg.price}</p>
+    <p class="pkg__note">{pkg.priceNote}{pkg.alt && <><br />{pkg.alt}</>}</p>
+  </div>
+  <a class="link pkg__cta" href="#contacts" data-channels aria-label={`Записатися: ${pkg.name}`}>Записатися</a>
+</li>

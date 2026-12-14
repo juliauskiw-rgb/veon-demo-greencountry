@@ -1,0 +1,51 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import logo from "../assets/green_country_logo.svg";
+import { nav, phones, channels, NOTE_FUTURE } from "../data/site";
+---
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="Green Country — на початок сторінки">
+      <img src={logo.src} width="92" height="53" alt="Green Country" />
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи сторінки" data-rec="R-006">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="header-phone" href={phones.main.href} data-rec="R-002">
+        <span class="header-phone__num">{phones.main.label}</span>
+        <span class="header-phone__note">безкоштовно</span>
+      </a>
+      <a class="header-call" href={phones.main.href} data-rec="R-002" aria-label={`Подзвонити: ${phones.main.label}, безкоштовно`}>
+        <Icon name="phone" size={22} />
+      </a>
+      <FutureLink note={NOTE_FUTURE} class="header-future">Кабінет</FutureLink>
+      <FutureLink note={NOTE_FUTURE} class="header-future"><span lang="ru">RU</span></FutureLink>
+      <a class="btn btn--ink btn--sm header-cta" href="#contacts" data-channels data-rec="R-005">Пробний урок</a>
+
+      <details class="menu" data-menu>
+        <summary class="menu__toggle" aria-label="Меню">
+          <span class="menu__icon menu__icon--open"><Icon name="menu" size={24} /></span>
+          <span class="menu__icon menu__icon--close"><Icon name="close" size={24} /></span>
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню">
+            <ul class="menu__list">
+              {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+              <li><FutureLink note={NOTE_FUTURE} class="menu__future">Кабінет My Green Country</FutureLink></li>
+            </ul>
+          </nav>
+          <div class="menu__channels">
+            <a class="btn btn--ink" href={phones.main.href}><Icon name="phone" /> {phones.main.label}<span class="btn__note">безкоштовно</span></a>
+            <a class="btn btn--line" href={channels.whatsapp} rel="noopener" target="_blank"><Icon name="whatsapp" /> Написати у WhatsApp</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

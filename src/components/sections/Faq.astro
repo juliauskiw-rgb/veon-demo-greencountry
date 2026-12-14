@@ -1,0 +1,23 @@
+---
+import Section from "../Section.astro";
+import { faq, phones } from "../../data/site";
+---
+<Section id="faq" class="band band--surface-2 faq" rec="R-003">
+  <div class="container grid split">
+    <div class="split__quiet">
+      <h2 class="h2">Питання перед стартом</h2>
+      <p>Не знайшли відповіді? Подзвоніть — це безкоштовно:</p>
+      <p><a class="link link--strong" href={phones.main.href}>{phones.main.label}</a></p>
+    </div>
+    <div class="split__loud">
+      <div class="accordion">
+        {faq.map((f, i) => (
+          <details class="accordion__item" open={i === 0}>
+            <summary class="accordion__q"><span>{f.q}</span><span class="accordion__mark" aria-hidden="true"></span></summary>
+            <div class="accordion__a">{f.a.map((t) => <p>{t}</p>)}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>

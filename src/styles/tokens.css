@@ -1,0 +1,82 @@
+/* Hallmark · shape: 3:7 split grid in nine bands, field–white–ink–white–field · genre: modern-minimal · theme: custom · job: book · idea: "Сторінка як урок Green Country: 30% тихої теорії для батьків, 70% голосної практики, де говорять діти" · vibe: "впевнений, розмовний, фірмово-зелений, не дитсадковий"
+ * paper: #FFFFFF + поле #9ED675 · accent: #EBC700 · display: Geologica · body: Sofia Sans · hero: H1, розділений 3 : 7, друга частина на графітовій нахиленій плашці логотипа на зеленому полі, смуга фото уроку знизу · nav: біла смуга з телефоном і кнопкою «Пробний урок» · footer: графіт, колонки посилань · imagery: client photos + the product · signature: нахилена графітова плашка з логотипа і сітка 3 : 7
+ * axes: light/geometric-sans/chromatic-green · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (product imagery — one low-res Self Study screenshot), straightened and shown small inside a drawn phone frame; platform block is typographic */
+/* Hallmark · waive 7b · paper #FFFFFF named in the stamp and concept §8 · Green Country school walls are white in the client photos, the brand green field needs clean white bands beside it */
+/* Hallmark · waive 39b · only .btn--lg on the hero field is 56px · Green Country concept sets the main trial lesson button at 56px for parents on phones, every other control stays 44 to 48px */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md): fill it from design/concept.md; waivers go right below it. */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("/fonts/geologica-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("/fonts/geologica-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("/fonts/geologica-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Sofia Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/sofiasans-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Sofia Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/sofiasans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Sofia Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/sofiasans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Metric fallbacks: keep the swap from shifting the layout. */
+@font-face { font-family: "Geologica Fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: "Sofia Sans Fallback"; src: local("Arial"); size-adjust: 92%; ascent-override: 102%; descent-override: 26%; line-gap-override: 0%; }
+
+:root {
+  /* Colour roles (concept §8 «Дизайн-система») */
+  --color-bg: #FFFFFF;
+  --color-field: #9ED675;      /* brand field: hero, method «на уроці», contacts */
+  --color-surface: #F1F8EA;    /* FAQ, platform */
+  --color-text: #3F403F;       /* ink: text, buttons, plate, footer, nmt */
+  --color-muted: #5C5D5C;      /* secondary text, on white only */
+  --color-accent: #EBC700;     /* fill under ink text only, ≤ 1 per screen */
+  --color-link: #3D6B1F;       /* links and focus ring on light backgrounds */
+  --color-on-ink: #FFFFFF;
+  --color-on-ink-field: #9ED675;
+  --color-rule: rgb(63 64 63 / .15);
+  --color-rule-strong: rgb(63 64 63 / .35);
+  --color-rule-on-ink: rgb(255 255 255 / .18);
+  --color-ink-hover: #2B2C2B;
+  --color-focus: var(--color-link);
+  --color-shadow-soft: rgb(63 64 63 / .08);
+  --color-shadow: rgb(63 64 63 / .12);
+  --color-hover-tint: rgb(63 64 63 / .07);
+  --color-backdrop: rgb(63 64 63 / .6);
+  --color-rule-on-ink-strong: rgb(255 255 255 / .5);
+  --color-accent-ink: var(--color-text);
+
+  /* Type */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Sofia Sans", "Sofia Sans Fallback", system-ui, sans-serif;
+  --fs-xs: .875rem;                                        /* 14 */
+  --fs-sm: clamp(.875rem, .85rem + .1vw, .9375rem);        /* 14 → 15 */
+  --fs-md: clamp(1.0625rem, 1.04rem + .1vw, 1.125rem);     /* 17 → 18 */
+  --fs-lg: clamp(1.25rem, 1.18rem + .3vw, 1.4375rem);      /* 20 → 23 */
+  --fs-xl: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);          /* 28 → 36 */
+  --fs-2xl: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);        /* 36 → 56 */
+  --fs-plate: clamp(2.875rem, 1rem + 6.6vw, 7rem);         /* 46 → 112 */
+  --fs-plate-lg: clamp(4.5rem, 7.1vw, 6.375rem);          /* one line in 7 of 10 columns */
+  --fs-h1-quiet: clamp(1.375rem, 1rem + 1.4vw, 2.5rem);    /* 22 → 40 */
+  --lh-body: 1.55;
+  --lh-tight: 1.08;
+
+  /* Space: rhythm of 8 */
+  --s-1: .5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2rem; --s-5: 3rem; --s-6: 4.5rem; --s-7: 7.5rem;
+  --section-y: clamp(4.5rem, 3rem + 4vw, 7.5rem);          /* 72 → 120 */
+  --space: clamp(1.25rem, .4rem + 3.4vw, 3.75rem);         /* side padding 20 → 60 */
+  --gap: clamp(1rem, .8rem + .6vw, 1.5rem);                /* 16 → 24 */
+  --container: 1320px;
+
+  /* Shape */
+  --radius: 10px;              /* buttons */
+  --radius-plate: 8px;         /* signature plate */
+  --radius-sm: 6px;
+  --plate-tilt: -4deg;
+  --header-h: 56px;
+  --bar-h: 64px;
+  --tap: 44px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 160ms;
+  --dur-tab: 240ms;
+
+  /* Breakpoints used in media queries: 768 · 1024 · 1200 · 1440 */
+}
+@media (min-width: 1024px) { :root { --header-h: 72px; } }

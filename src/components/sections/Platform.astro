@@ -1,0 +1,32 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { NOTE_FUTURE } from "../../data/site";
+---
+<Section id="platform" class="band band--surface platform">
+  <div class="container">
+    <h2 class="h2 platform__title">Платформа і кабінет My Green Country</h2>
+  </div>
+  <div class="container grid split">
+    <div class="split__quiet">
+      <p>Кабінет для учнів і батьків має застосунок у Google Play та App Store. Окремо — платформа для самонавчання з тренажерами Self Study.</p>
+      <p class="platform__stores">
+        <FutureLink note={NOTE_FUTURE} class="store">Google Play</FutureLink>
+        <FutureLink note={NOTE_FUTURE} class="store">App Store</FutureLink>
+      </p>
+    </div>
+    <div class="split__loud platform__loud">
+      <div class="platform__card">
+        <p class="platform__name">My Green Country</p>
+        <p class="platform__sub">кабінет для учнів і батьків</p>
+        <FutureLink note={NOTE_FUTURE} class="platform__enter">Увійти в кабінет</FutureLink>
+      </div>
+      <div class="platform__card platform__card--self">
+        <p class="platform__name">Платформа для самонавчання</p>
+        <p class="platform__sub">тренажери Self Study</p>
+        <p class="platform__price"><span>1 200 грн</span> за 3 місяці доступу</p>
+        <FutureLink note={NOTE_FUTURE} class="platform__enter">Про платформу</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
